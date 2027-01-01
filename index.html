@@ -91,7 +91,7 @@ const R=Q.rounds.map(r=>r.title);
 const $=i=>document.getElementById(i), f=n=>n.toLocaleString('en');
 const rank=P.map(([,c])=>c.map((v,i)=>1+P.filter(q=>q[1][i]>v).length));
 const C=['#d3261c','#2f5fd0','#0a9a6a','#e39a00'];
-let sel=new Map([[0,0],[10,1]]), mode='place', hov=null;
+let sel=new Map([[0,0],[1,1],[2,2]]), mode='place', hov=null;
 for(const k of ['bicycle','starbucks','photo'])$('g-'+k).innerHTML=D.filter(d=>d[0]===k).sort((a,b)=>b[2]-a[2]).map(([,n,v,s])=>`<figure><img src="${s}" alt="Drawing by ${n}" width="600" height="600"><figcaption><b>${n}</b><span>${v===1?'1 vote':v+' votes'}</span></figcaption></figure>`).join('');
 $('tbl').innerHTML='<thead><tr><th class="name">Player</th>'+R.map(r=>`<th>${r}</th>`).join('')+'</tr></thead><tbody>'+P.map(([n,c])=>`<tr><td class="name">${n}</td>${c.map(v=>`<td>${f(v)}</td>`).join('')}</tr>`).join('')+'</tbody>';
 $('who').innerHTML=P.map(([n],i)=>`<button id="p-${i}" data-i="${i}">${n}</button>`).join('');
