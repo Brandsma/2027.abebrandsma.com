@@ -1,0 +1,92 @@
+/* All That Glitters, on the phone and on the TV. Sizes on the TV are in rem, which follow the screen. */
+.ct-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline-offset: -3px; }
+.ct-figure { display: block; }
+.ct-figure .base { fill: color-mix(in srgb, var(--on) 16%, var(--ground)); stroke: var(--on); stroke-width: 1.6; stroke-linejoin: round; }
+.ct-figure .shine { visibility: hidden; }
+.found .ct-figure .base, .ct-cover .ct-figure .base { fill: #f2b10c; stroke: var(--ink); }
+.found .ct-figure .shine, .ct-cover .ct-figure .shine { visibility: visible; fill: #fff3b0; }
+.ct-card.found .ct-figure { animation: pop 0.35s ease-out; }
+.ct-trio { display: flex; }
+
+/* ---------- phone ---------- */
+#app.round-city { padding: 0; gap: 8px; overflow: hidden; }
+.round-city > .timer { padding: 0 16px; }
+.play .ct-wanted { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px; min-height: 42px; }
+.play .ct-wanted .ct-card { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.play .ct-wanted .ct-figure { width: 28px; height: 40px; flex: none; }
+.play .ct-clue { font-weight: 700; font-size: 0.82rem; line-height: 1.12; text-wrap: balance; }
+.ct-area { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #f6f9fd; color: var(--ink); touch-action: none; }
+.ct-map { position: absolute; left: 10px; bottom: 10px; width: 128px; height: 64px; box-shadow: 0 0 0 2px var(--ink); background: var(--night); touch-action: none; }
+.ct-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 8px; }
+.ct-zoom button { width: 52px; height: 52px; padding: 0; border: 2px solid var(--ink); border-radius: var(--radius); background: #fff; color: var(--ink); font: 400 1.6rem/1 var(--display); touch-action: manipulation; }
+.ct-zoom button:active { background: var(--yellow); }
+.ct-tip { position: absolute; left: 10px; right: 10px; top: 10px; text-align: center; pointer-events: none; transition: opacity 0.4s; }
+.ct-tip { background: var(--ink); color: #fff; padding: 9px 12px; border-radius: var(--radius); font-weight: 600; font-size: 0.95rem; }
+.ct-tip.gone { opacity: 0; }
+.ct-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px 26px; text-align: center; background: var(--ground); color: var(--on); }
+.ct-cover .ct-figure { width: 92px; height: 134px; }
+.ct-cover h2 { font-size: 1.7rem; }
+.ct-cover p { font-size: 1.05rem; line-height: 1.35; max-width: 22em; }
+.ct-count { font: 400 3.4rem/1.1 var(--display); min-height: 1.1em; }
+.ct-count:not(:empty) { font-variant-numeric: tabular-nums; }
+.ct-marks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ct-bubble, .ct-flag { position: absolute; left: 0; top: 0; width: max-content; }
+.ct-bubble { max-width: 210px; padding: 8px 11px; background: #fff; border: 2px solid var(--ink); border-radius: var(--radius); font-weight: 650; font-size: 0.95rem; line-height: 1.22; text-wrap: balance; }
+.ct-flag { padding: 3px 8px; background: var(--yellow); border: 2px solid var(--ink); border-radius: var(--radius); font-weight: 800; font-size: 0.85rem; }
+.ct-pop { position: absolute; width: 0; height: 0; }
+.ct-pop .burst { position: absolute; width: 230px; height: 230px; left: -115px; top: -115px; animation: ctPop 0.9s ease-out both; }
+.ct-pop .burst .a { color: var(--yellow); }
+.ct-pop .burst .b { color: var(--red); }
+@keyframes ctPop { from { transform: scale(0.1); } 45% { transform: scale(1); opacity: 1; } to { transform: scale(1.12); opacity: 0; } }
+.ct-message { position: absolute; left: 0; right: 0; top: 16%; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity 0.25s; isolation: isolate; }
+.ct-message { font: 400 1.7rem/1.1 var(--display); color: var(--ink); }
+.ct-message:not(:empty)::before { content: ''; position: absolute; inset: -14px 0; z-index: -1; background: var(--yellow); border-block: 2px solid var(--ink); }
+.ct-message.show { opacity: 1; }
+.ct-done .ct-trio { justify-content: center; gap: 10px; }
+.ct-done .ct-figure { width: 76px; height: 110px; }
+.ct-done p { font-size: 1.1rem; }
+
+/* ---------- TV ---------- */
+#stage.round-city { padding: 0; gap: 0; }
+.ct-hud { display: grid; grid-template-columns: auto 1fr minmax(16rem, 24rem); align-items: center; gap: 2.4rem; padding: 0.7rem 2.4rem; min-height: 5.6rem; }
+.ct-title { font-size: 2.3rem; max-width: 9.5em; }
+.display .ct-wanted { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.display .ct-wanted .ct-card { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+.display .ct-wanted .ct-figure { width: 2.9rem; height: 4.2rem; flex: none; }
+.display .ct-clue { font-weight: 750; font-size: 1.45rem; line-height: 1.15; text-wrap: balance; }
+.ct-stage { position: relative; flex: 1; min-height: 0; min-width: 0; overflow: hidden; background: #f6f9fd; color: var(--ink); }
+.ct-frames { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ct-frame { position: absolute; left: 0; top: 0; border: 0.22rem solid var(--c); outline: 0.1rem solid var(--ink); }
+.ct-tab { position: absolute; left: -0.22rem; top: -0.22rem; display: flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem 0.15rem 0.15rem; background: var(--c); outline: 0.1rem solid var(--ink); }
+.ct-tab .avatar { font-size: 0.95rem; background: #fff; }
+.ct-dots { display: flex; gap: 0.2rem; }
+.ct-dots i { width: 0.62rem; height: 0.62rem; border-radius: 50%; background: rgb(255 255 255 / 0.55); box-shadow: 0 0 0 0.1rem var(--ink); }
+.ct-dots i.on { background: var(--yellow); }
+.ct-frames.many .ct-frame { border-width: 0.12rem; outline: 0; }
+.ct-frames.many .ct-tab { padding: 0.12rem; gap: 0; }
+.ct-frames.many .ct-tab .avatar { font-size: 0.85rem; }
+.ct-frames.many .ct-dots { padding: 0 0.3rem; }
+.ct-frames.many .ct-dots:not(:has(.on)), .ct-frames.many .ct-dots i:not(.on) { display: none; }
+.ct-feed { position: absolute; right: 1rem; top: 1rem; display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; }
+.ct-finisher { display: flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.9rem 0.3rem 0.7rem; background: var(--yellow); border: 0.13rem solid var(--ink); border-radius: var(--radius); font-weight: 750; font-size: 1.3rem; animation: popIn 0.25s both; }
+.ct-finisher .avatar { font-size: 1rem; }
+.big-countdown.ct-counter { color: var(--yellow); -webkit-text-stroke: 0.5rem var(--ink); paint-order: stroke fill; font-size: 17rem; }
+.ct-nogl { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; font-weight: 700; }
+.round-city .tw-title { padding: 1.2rem 2.4rem 0.9rem; }
+.ct-reveal { flex: 1; min-height: 0; display: flex; }
+.ct-results { width: 32rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0 1.4rem 0.6rem; overflow: hidden; }
+.ct-results .reveal-row { font-size: 1.35rem; padding: 0.35rem 0.9rem; }
+.ct-results.small { gap: 0.25rem; }
+.ct-results.small .reveal-row { flex: 0 1 2.6rem; min-height: 0; font-size: 1.1rem; padding: 0 0.8rem; }
+.ct-results.small .avatar { font-size: 0.85rem; }
+.ct-results .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-trio.mini { gap: 0.2rem; }
+.ct-trio.mini .ct-figure { width: 1.35rem; height: 1.95rem; }
+.ct-results.small .ct-figure { width: 1.05rem; height: 1.5rem; }
+.ct-trio.mini .ct-figure { animation: none !important; }
+.ct-caption { position: absolute; left: 1.6rem; bottom: 1.6rem; display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.5rem; background: #fff; border: 0.15rem solid var(--ink); border-radius: var(--radius); font-size: 1.45rem; font-weight: 600; visibility: hidden; }
+.ct-caption b { font: 400 2.2rem/1.1 var(--display); }
+.ct-caption .avatar { font-size: 1.05rem; vertical-align: middle; }
+.ct-caption.show { visibility: visible; animation: fadeUp 0.35s both; }
+
+@media (prefers-reduced-motion: reduce) { .ct-pop .burst, .ct-card.found .ct-figure { animation-duration: 0.01s; } }

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#d3261c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="robots" content="noindex" />
+  <title>New Year Quiz</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><rect x='-50' y='-50' width='100' height='100' fill='%23d3261c'/><path d='M0-44L7-17L31-31L17-7L44 0L17 7L31 31L7 17L0 44L-7 17L-31 31L-17 7L-44 0L-17-7L-31-31L-7-17Z' fill='%23ffc31f'/></svg>" />
+  <link rel="stylesheet" href="/vendor/fonts/archivo/index.css" />
+  <link rel="stylesheet" href="/vendor/fonts/bowlby/index.css" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/shared/base.css" />
+  <link rel="stylesheet" href="/play/play.css" />
+  <link rel="stylesheet" href="/shared/city/city.css" />
+  <link rel="stylesheet" href="/shared/teletekst/teletekst.css" />
+</head>
+<body class="play">
+  <div id="conn" class="conn hidden">Reconnecting…</div>
+  <header id="bar"></header>
+  <main id="app"><div class="center muted">Connecting…</div></main>
+  <script>
+    // A browser that can't run the quiz would say "Connecting…" forever.
+    setTimeout(function () {
+      var el = document.getElementById('app');
+      if (window.quizRuns || !el) return;
+      el.innerHTML = '<div class="center">The quiz doesn’t start on this browser. Reload the page. If that doesn’t help, update your phone, try another browser or borrow a phone.</div>';
+    }, 12000);
+  </script>
+  <script src="/replay/replay.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/play/play.js"></script>
+</body>
+</html>

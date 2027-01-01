@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>New Year Quiz main screen</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><rect x='-50' y='-50' width='100' height='100' fill='%23d3261c'/><path d='M0-44L7-17L31-31L17-7L44 0L17 7L31 31L7 17L0 44L-7 17L-31 31L-17 7L-44 0L-17-7L-31-31L-7-17Z' fill='%23ffc31f'/></svg>" />
+  <link rel="stylesheet" href="/vendor/fonts/archivo/index.css" />
+  <link rel="stylesheet" href="/vendor/fonts/bowlby/index.css" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/shared/base.css" />
+  <link rel="stylesheet" href="/display/display.css" />
+  <link rel="stylesheet" href="/shared/city/city.css" />
+  <link rel="stylesheet" href="/shared/teletekst/teletekst.css" />
+</head>
+<body class="display">
+  <div id="conn" class="conn hidden">Connection lost. Reconnecting…</div>
+  <div id="stage"></div>
+  <footer id="foot"></footer>
+  <div id="start" class="start-overlay">
+    <div class="start-card">
+      <h1>Main screen</h1>
+      <p >Click anywhere to go fullscreen with sound</p>
+      <p class="start-credit">Press M to turn the music on or off. Music: Kevin MacLeod (incompetech.com), CC BY 4.0</p>
+    </div>
+  </div>
+  <script src="/replay/replay.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/display/display.js"></script>
+</body>
+</html>

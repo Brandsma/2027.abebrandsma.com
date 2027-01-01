@@ -1,0 +1,142 @@
+/*
+  The look: firework packaging. Flat spot inks, one ground colour per round ("one box each"),
+  a fat poster face for headlines, and a timer that burns down like a fuse.
+  setGround() in ui.js picks the ground; everything else derives from --ground and --on.
+*/
+:root {
+  --ink: #17130f;
+  --paper: #ffffff;
+  --red: #d3261c;
+  --blue: #1d3fa6;
+  --yellow: #ffc31f;
+  --green: #0a6847;
+  --pink: #ffa3bf;
+  --night: #10173a;
+  --opt-0: #d3261c;
+  --opt-1: #1d3fa6;
+  --opt-2: #e08a00;
+  --opt-3: #0a7a50;
+  --opt-4: #7b3fb5;
+  --opt-5: #0e8a96;
+  --radius: 4px;
+  --display: 'Bowlby One', 'Arial Black', sans-serif;
+  --font: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body { --ground: var(--red); --on: var(--paper); --spark: var(--yellow); --good: var(--on); --bad: var(--on); }
+body[data-ground='blue'] { --ground: var(--blue); }
+body[data-ground='green'] { --ground: var(--green); --spark: var(--pink); }
+body[data-ground='yellow'] { --ground: var(--yellow); --on: var(--ink); --spark: var(--red); }
+body[data-ground='pink'] { --ground: var(--pink); --on: var(--ink); --spark: var(--red); }
+body[data-ground='night'] { --ground: var(--night); }
+
+/* White paper with ink on it: anything people have to read across the room. */
+.panel, .text, .opt, .sort-row, .bw-pick,
+.lobby-player, .chip, .tile, .reveal-row, .tl-card, .shake-row, .lb-row, .final-row {
+  --ground: var(--paper); --on: var(--ink); --good: #0a6847; --bad: #c21f16;
+  background: var(--ground);
+}
+/* Derived colours have to be declared again wherever --ground and --on change. */
+body, .panel, .text, .opt, .sort-row, .bw-pick,
+.lobby-player, .chip, .tile, .reveal-row, .tl-card, .shake-row, .lb-row, .final-row {
+  --muted: color-mix(in srgb, var(--on) 86%, var(--ground));
+  --tint: color-mix(in srgb, var(--on) 14%, var(--ground));
+  --line: color-mix(in srgb, var(--on) 30%, var(--ground));
+  color: var(--on);
+}
+.panel, .reveal-row, .shake-row, .lb-row, .final-row, .bw-pick { --muted: #5d564e; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--ground);
+  font-family: var(--font);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--on); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; font-family: var(--display); font-weight: 400; text-wrap: balance; }
+p { margin: 0; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 0.9em; }
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.stack > * + * { margin-top: 14px; }
+
+.btn {
+  border: 0; border-radius: var(--radius); padding: 12px 18px; font-weight: 700;
+  background: var(--tint); color: var(--on); transition: transform 0.08s;
+}
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn.primary { background: var(--on); color: var(--ground); }
+.btn.danger { background: var(--red); color: #fff; }
+.btn.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--line); }
+.btn.big { width: 100%; padding: 18px; font-size: 1.2rem; }
+
+.avatar {
+  display: inline-grid; place-items: center; width: 2em; height: 2em; border-radius: 50%;
+  background: var(--c); flex: none; line-height: 1;
+}
+.avatar.inline { width: 1.35em; height: 1.35em; vertical-align: -0.3em; }
+/* A drawn logo fills its circle, with a ring of the player's colour around it. */
+.logo { display: block; width: 90%; height: 90%; border-radius: 50%; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: var(--radius); font-weight: 700; }
+
+/* the fuse */
+.timer { display: flex; align-items: center; gap: 16px; --cord: 8px; --tip: 30px; --left: 1; }
+.fuse { position: relative; flex: 1; height: var(--tip); margin-right: calc(var(--tip) / 2); }
+.fuse::before { content: ''; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: var(--line); }
+.fuse-cord {
+  position: absolute; left: 0; top: 50%; height: var(--cord); width: calc(var(--left) * 100%); transform: translateY(-50%);
+  border-radius: var(--cord);
+  /* The mixed colour lies under the stripes: inside the gradient, Firefox draws it wrong. */
+  background: repeating-linear-gradient(120deg, var(--on) 0 calc(var(--cord) * 0.9), transparent calc(var(--cord) * 0.9) calc(var(--cord) * 1.5)) color-mix(in srgb, var(--on) 60%, var(--ground));
+}
+.fuse-tip { position: absolute; left: calc(var(--left) * 100%); top: 50%; width: var(--tip); height: var(--tip); margin: calc(var(--tip) / -2) 0 0 calc(var(--tip) / -2); }
+.fuse-tip .burst { width: 100%; height: 100%; display: block; animation: fizz 0.45s steps(3) infinite; }
+.timer-label { font-family: var(--display); font-size: 1.5rem; min-width: 1.6em; text-align: right; line-height: 1; }
+.timer.big { --cord: 0.75rem; --tip: 3.6rem; gap: 1.5rem; }
+.timer.big .timer-label { font-size: 3.4rem; }
+.timer.urgent .fuse-tip { transform: scale(1.5); }
+.timer.paused .fuse-tip { transform: none; }
+.timer.paused .fuse-tip .burst { animation: none; opacity: 0.35; }
+.timer.paused .fuse::after { content: 'Paused'; position: absolute; left: 0; top: 50%; translate: 0 -50%; padding: 0.15em 0.6em; border-radius: var(--radius); background: var(--on); color: var(--ground); font: 400 calc(var(--tip) * 0.55)/1.3 var(--display); }
+@keyframes fizz { to { transform: rotate(48deg) scale(0.86); } }
+
+.burst .a { color: var(--spark); }
+.burst .b { color: var(--on); }
+.burst { overflow: visible; }
+
+.conn {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999; text-align: center; padding: 8px;
+  background: var(--ink); color: #fff; font-weight: 700; font-size: 0.95rem;
+}
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 9999; font-weight: 700;
+  background: var(--ink); color: #fff; padding: 12px 18px; border-radius: var(--radius); transition: opacity 0.4s; max-width: 90vw;
+}
+.toast.out { opacity: 0; }
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; }
+
+.pin-icon span {
+  display: grid; place-items: center; width: 40px; height: 40px; font-size: 22px;
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--c); box-shadow: inset 0 0 0 3px #fff, 0 0 0 1.5px var(--ink);
+}
+.pin-icon .logo { width: 34px; height: 34px; max-width: none !important; transform: rotate(45deg); }
+.leaflet-container { background: #a8d1e8; font-family: var(--font); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fuse-tip .burst, .huge-avatar, .shake-count, .shake-big { animation: none !important; }
+}
+
+/* control box: a scuffed steel cabinet with real-looking lamps */
+.bulbs { display: flex; justify-content: space-between; background: #111312; border-radius: 3px; box-shadow: inset 0 2px 5px #000, 0 1px 0 #4a4d4a; }
+.bulb { display: flex; flex-direction: column; align-items: center; }
+.bulb i { display: block; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #4b4f3c, #22251b 65%); box-shadow: 0 0 0 2px #050505; transition: background 0.12s; }
+.bulb.on i { background: radial-gradient(circle at 42% 40%, #fffff0, #eef08a 48%, #b9bd45); box-shadow: 0 0 0 2px #050505, 0 0 0.9em 0.25em rgb(232 236 120 / 0.55); }
+@keyframes buzz { 25% { transform: translateX(-3px) rotate(-0.5deg); } 75% { transform: translateX(3px) rotate(0.5deg); } }
